@@ -1,13 +1,14 @@
 #pragma once
 #include "Vec2.hpp"
-#include <string>
 #include <memory>
+#include <string>
 
 namespace rt {
 /// Abstract vehicle: defines physical limits (grip / max speed).
 class Vehicle {
 public:
     virtual ~Vehicle() = default;
+    [[nodiscard]] virtual int typeId() const = 0;
     [[nodiscard]] virtual std::string name() const = 0;
     /// Max Chebyshev speed (cells per turn).
     [[nodiscard]] virtual int maxSpeed() const = 0;
@@ -22,6 +23,7 @@ public:
 
 class StandardCar final : public Vehicle {
 public:
+    int typeId() const override { return 0; }
     std::string name() const override { return "Standard"; }
     int maxSpeed() const override { return 6; }
     double grip() const override { return 1.0; }
@@ -29,6 +31,7 @@ public:
 
 class SportCar final : public Vehicle {
 public:
+    int typeId() const override { return 1; }
     std::string name() const override { return "Sport"; }
     int maxSpeed() const override { return 8; }
     double grip() const override { return 0.7; }
@@ -37,6 +40,7 @@ public:
 
 class HeavyTruck final : public Vehicle {
 public:
+    int typeId() const override { return 2; }
     std::string name() const override { return "Truck"; }
     int maxSpeed() const override { return 4; }
     double grip() const override { return 1.0; }

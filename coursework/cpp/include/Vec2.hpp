@@ -1,7 +1,6 @@
 #pragma once
-#include <cstdlib>
 #include <algorithm>
-#include <functional>
+#include <cstdlib>
 
 namespace rt {
 /// Integer 2D vector on a discrete grid.

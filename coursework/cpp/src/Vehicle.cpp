@@ -1,4 +1,5 @@
 #include "Vehicle.hpp"
+#include <stdexcept>
 
 namespace rt {
 bool Vehicle::canApply(const Vec2& v, const Vec2& a) const {
@@ -12,9 +13,10 @@ bool Vehicle::canApply(const Vec2& v, const Vec2& a) const {
 
 std::unique_ptr<Vehicle> Vehicle::create(int type) {
     switch (type) {
+        case 0: return std::make_unique<StandardCar>();
         case 1: return std::make_unique<SportCar>();
         case 2: return std::make_unique<HeavyTruck>();
-        default: return std::make_unique<StandardCar>();
+        default: throw std::invalid_argument("unknown vehicle type: " + std::to_string(type));
     }
 }
 } // namespace rt

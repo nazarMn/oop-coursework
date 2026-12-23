@@ -18,9 +18,9 @@ public:
     explicit PhysicsEngine(const Track& t) : track_(t) {}
     /// Supercover Bresenham: enumerates every cell the segment p0->p1 touches.
     [[nodiscard]] static std::vector<Vec2> supercover(Vec2 p0, Vec2 p1);
-    /// Traces segment, detecting walls / leaving map / crossing the finish line.
+    /// Traces segment, detecting walls / closed diagonal corners / leaving map / finish line.
     [[nodiscard]] TraceResult trace(Vec2 from, Vec2 to) const;
-    /// Pure segment intersection test (alternative collision method, used for car-car checks).
+    /// Pure segment intersection test (orientation predicate).
     [[nodiscard]] static bool segmentsIntersect(Vec2 a, Vec2 b, Vec2 c, Vec2 d);
     [[nodiscard]] const Track& track() const { return track_; }
 private:

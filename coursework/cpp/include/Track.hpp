@@ -9,7 +9,10 @@ enum class Cell : unsigned char { Wall, Road, Start, Finish };
 
 class Track {
 public:
-    Track(int w, int h, const std::string& mapData); // mapData: w*h chars, rows concatenated (newlines ignored)
+    static constexpr int kMaxDim = 512;
+
+    /// mapData: either w*h chars concatenated or newline-separated rows.
+    Track(int w, int h, const std::string& mapData);
     [[nodiscard]] int width() const { return w_; }
     [[nodiscard]] int height() const { return h_; }
     [[nodiscard]] Cell at(int x, int y) const;
@@ -19,9 +22,9 @@ public:
     [[nodiscard]] const std::vector<Vec2>& starts() const { return starts_; }
     /// BFS distance (8-neighbourhood) from every cell to the nearest finish cell; -1 = unreachable.
     [[nodiscard]] const std::vector<int>& distanceField() const { return dist_; }
-    [[nodiscard]] int dist(int x, int y) const { return inside(x, y) ? dist_[y * w_ + x] : -1; }
+    [[nodiscard]] int dist(int x, int y) const { return inside(x, y) ? dist_[static_cast<size_t>(y * w_ + x)] : -1; }
     /// Distance to nearest wall (Chebyshev), used by the cautious strategy.
-    [[nodiscard]] int wallClearance(int x, int y) const { return inside(x, y) ? clear_[y * w_ + x] : 0; }
+    [[nodiscard]] int wallClearance(int x, int y) const { return inside(x, y) ? clear_[static_cast<size_t>(y * w_ + x)] : 0; }
 private:
     int w_, h_;
     std::vector<Cell> cells_;
